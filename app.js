@@ -151,7 +151,6 @@
       .to(momentos[1], { autoAlpha: 0, y: -60, duration: 0.08, ease: "none" }, 0.56)
       .fromTo(momentos[2], { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.08, ease: "none" }, 0.68)
       .to({}, { duration: 0.24 }, 0.76);
-    if (!celular) gsap.set(momentos, { yPercent: -50 });
   } else {
     momentos.forEach((m) => { m.style.opacity = 1; m.style.visibility = "visible"; m.style.position = "relative"; });
   }

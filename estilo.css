@@ -58,7 +58,7 @@ html[lang="en"] [data-l="es"], html[lang="es"] [data-l="en"] { display: none !im
 .carga-sim { width: 120px; animation: girar 6s linear infinite; filter: drop-shadow(0 0 30px rgba(255,255,255,.15)); }
 @keyframes girar { to { transform: rotate(360deg); } }
 .carga-num { font: 400 clamp(64px, 12vw, 160px)/1 var(--display); background: var(--cromo); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.carga-txt { color: var(--gris); }
+.carga-txt { color: var(--gris); text-transform: none; }
 body.listo .carga { opacity: 0; visibility: hidden; }
 body:not(.js) .carga { display: none; }
 
@@ -126,14 +126,16 @@ html[lang="en"] [data-set-lang="en"], html[lang="es"] [data-set-lang="es"] { bac
     linear-gradient(0deg, rgba(5,5,5,.9) 0%, rgba(5,5,5,0) 22%);
 }
 .momento {
-  position: absolute; left: var(--m); top: 50%; transform: translateY(-50%);
+  position: absolute; left: var(--m); top: 0; bottom: 0;
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
   width: min(52vw, 760px); opacity: 0; visibility: hidden;
 }
 .momento .etq { color: var(--gris); margin-bottom: 26px; }
-.hero-tit { font: 400 clamp(110px, 19vw, 300px)/.82 var(--display); letter-spacing: -.01em; display: flex; flex-direction: column; }
+.hero-tit { font: 400 clamp(96px, 14.5vw, 230px)/.82 var(--display); letter-spacing: -.01em; display: flex; flex-direction: column; }
+.hero-luna { font: 400 clamp(26px, 3vw, 46px)/1 var(--display); letter-spacing: .08em; margin: 22px 0 0 .06em; color: var(--hueso); }
 .hero-sub { font: italic 400 clamp(36px, 5vw, 76px)/1 var(--serif); color: var(--hueso); margin: 6px 0 0 .1em; letter-spacing: 0; }
 .m1-bajada { margin-top: 34px; font-size: clamp(16px, 1.3vw, 19px); color: #bdbdc0; max-width: 34ch; }
-.scroll-hint { margin-top: 48px; display: flex; align-items: center; gap: 14px; color: var(--gris); }
+.scroll-hint { margin-top: 48px; display: flex; width: max-content; align-items: center; gap: 14px; color: var(--gris); }
 .scroll-hint i { width: 64px; height: 1px; background: var(--linea); position: relative; overflow: hidden; }
 .scroll-hint i::after { content: ""; position: absolute; inset: 0; background: var(--hueso); animation: barrido 2.2s cubic-bezier(.7,0,.2,1) infinite; }
 @keyframes barrido { 0% { transform: translateX(-100%); } 60%,100% { transform: translateX(100%); } }
@@ -295,7 +297,7 @@ html[lang="en"] [data-set-lang="en"], html[lang="es"] [data-set-lang="es"] { bac
 .pie { position: relative; padding: 8vh var(--m) 40px; text-align: center; border-top: 1px solid var(--linea); overflow: hidden; }
 .pie-banner { height: clamp(220px, 38vw, 600px); margin: 0 calc(var(--m) * -1) 4vh; background: url(assets/bg/banner.webp) center/cover no-repeat;
   -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 50%, #000 40%, transparent 100%); mask-image: radial-gradient(ellipse 60% 70% at 50% 50%, #000 40%, transparent 100%); }
-.pie-marca { font: 400 clamp(36px, 6vw, 96px)/1 var(--display); text-transform: uppercase; letter-spacing: .01em; }
+.pie-marca { font: 400 clamp(36px, 6vw, 96px)/1 var(--display); letter-spacing: .01em; }
 .pie-marca span { color: var(--gris); }
 .pie-fila { display: flex; justify-content: space-between; gap: 20px; margin-top: 12vh; color: var(--gris); flex-wrap: wrap; }
 .pie-fila a:hover { color: var(--hueso); }
@@ -330,9 +332,10 @@ html[lang="en"] [data-set-lang="en"], html[lang="es"] [data-set-lang="es"] { bac
   .nav-menu { display: block; }
   .nav-marca { font-size: 20px; }
   .hero-sombra { background: linear-gradient(0deg, rgba(5,5,5,.95) 0%, rgba(5,5,5,.75) 34%, rgba(5,5,5,0) 62%), linear-gradient(180deg, rgba(5,5,5,.6), rgba(5,5,5,0) 16%); }
-  .momento { top: auto; bottom: 64px; transform: none; width: auto; right: var(--m); }
+  .momento { top: auto; bottom: 64px; display: block; width: auto; right: var(--m); }
   .momento .etq { margin-bottom: 14px; }
   .hero-tit { font-size: 29vw; }
+  .hero-luna { font-size: 7.4vw; margin-top: 14px; }
   .m1-bajada { margin-top: 18px; }
   .scroll-hint { margin-top: 22px; }
   .frase-serif { font-size: 15vw; }
