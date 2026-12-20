@@ -376,3 +376,19 @@ html[lang="en"] [data-set-lang="en"], html[lang="es"] [data-set-lang="es"] { bac
 @media (prefers-reduced-motion: reduce) {
   .grano, .cinta-fila, .carga-sim, .sello { animation: none; }
 }
+
+/* ── 07 FAQ ───────────────────────────────────────────────────────── */
+.faq { padding: 14vh var(--m) 12vh; border-top: 1px solid var(--linea); display: grid; grid-template-columns: .8fr 1.2fr; gap: 2vh 6vw; align-items: start; }
+.faq .cab { grid-column: 1 / -1; }
+.faq-tit { font: 400 clamp(64px, 9vw, 150px)/.85 var(--display); text-transform: uppercase; position: sticky; top: 14vh; background: var(--cromo); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.faq-lista { border-top: 1px solid var(--linea); }
+.faq-item { border-bottom: 1px solid var(--linea); }
+.faq-item summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 26px 0; cursor: pointer; font: 400 clamp(22px, 2vw, 32px)/1.15 var(--serif); }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary i { font: 300 28px var(--sans); font-style: normal; color: var(--gris); transition: transform .4s; flex: none; }
+.faq-item[open] summary i { transform: rotate(45deg); color: var(--hueso); }
+.faq-item p { padding: 0 0 26px; max-width: 60ch; color: #b8b8bb; }
+@media (max-width: 900px) {
+  .faq { grid-template-columns: 1fr; padding: 12vh var(--m) 10vh; }
+  .faq-tit { position: static; font-size: 20vw; margin: 3vh 0 2vh; }
+}
